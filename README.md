@@ -1,112 +1,132 @@
-# 3adasa (عدسة) - Photography Blog Platform
+# 📷 عدسة (Adasa) — عالم التصوير الفوتوغرافي
 
-A modern, responsive React frontend web application built with Vite and Tailwind CSS. **3adasa** (Arabic for "Lens") is a dedicated photography blog platform featuring articles, tutorials, and tips for photographers of all levels. The platform offers article listings, detailed blog views, filtering, and subscription capabilities, with content entirely in Arabic.
+A dark-mode Arabic photography blog built with React 19 and Vite. *عدسة* (meaning "lens") is a full-featured, RTL content platform covering photography techniques, equipment, lighting, portraiture, and landscape photography — with slug-based article routing, category filtering, and live search.
 
-## Features
+## ✨ Features
 
-- **Photography Blog Hub:** Displays rich photography-related content, including featured articles, recent posts, and related articles based on photography niches (e.g., Lighting, Portraits, Landscapes).
-- **Categorization & Filtering:** Built-in tools for users to filter blogs by category.
-- **Pages & Navigation:** Fully fledged pages including Home, About Us, Blog, Blog Details (`/blog/:slug`), Privacy, Terms, and custom Error/404 handling.
-- **Fast Development & Build:** Powered by [Vite](https://vitejs.dev/) for instantaneous HMR and optimized builds.
-- **Modern UI:** Styled using [Tailwind CSS v4](https://tailwindcss.com/) for a sleek, responsive, and customizable design.
-- **Client-Side Routing:** Seamless navigation using [React Router v7](https://reactrouter.com/) (`createBrowserRouter`).
-- **Iconography:** Integrated with FontAwesome for scalable vector icons.
-- **Arabic Language Support:** Tailored content and UI components supporting Arabic text and right-to-left (RTL) capabilities natively through Tailwind.
+- 🌑 **Dark-Mode First Design** — Deep charcoal backgrounds with orange gradient accents and glassmorphism cards
+- 🌐 **Full RTL Arabic UI** — Native right-to-left layout with the Tajawal font family
+- 🦸 **Animated Hero Section** — Gradient blob animations, grid background, and stat counters (50+ articles, 10K+ readers, 4 categories, 6 authors)
+- 📰 **Blog Page** — Full article grid with category filter tabs and live search (filters by title, excerpt, and category simultaneously)
+- 🔗 **Slug-based Routing** — Each article has a clean URL (`/blog/:slug`) with its own detail page
+- 📄 **Article Detail Page** — Full-screen hero image, breadcrumb navigation, categorized content sections, and related articles
+- 🗂️ **5 Content Categories** — إضاءة (Lighting) · بورتريه (Portrait) · مناظر طبيعية (Landscape) · تقنيات (Techniques) · معدات (Equipment)
+- 📧 **Newsletter Subscription** — Email opt-in form with social proof (10,000+ photographers)
+- ℹ️ **About Page** — Team profiles, platform values, and a contact/questions section
+- 📱 **Responsive Navbar** — Scroll-aware background transition, animated mobile menu with smooth collapse
+- 🔝 **Scroll To Top** — Auto-scrolls to top on every route change
+- ⚠️ **Custom Error Pages** — 404 (NoPageError) and general error boundary (ErrorPage)
+- 📋 **Legal Pages** — Privacy policy and terms of service routes
 
-## Project Architecture
+## 🛠️ Tech Stack
 
-The application is structured following a modular, component-based architecture designed for scalability and separation of concerns:
+| Technology | Purpose |
+|---|---|
+| **React 19** | UI framework |
+| **Vite 8** | Build tool and dev server with HMR |
+| **React Router DOM v7** | Client-side routing via `createBrowserRouter` |
+| **Tailwind CSS v4** | Utility-first styling via `@tailwindcss/vite` plugin |
+| **Font Awesome 7** | Icon library (`@fortawesome/fontawesome-free`) |
+| **Google Fonts** | Tajawal typeface (Arabic) |
+| **ESLint** | Code quality and linting |
 
-```text
-3adasa/
-├── public/                 # Static assets (favicon, icons) served directly
-├── src/
-│   ├── assets/             # Media files and local static data
-│   │   ├── postsData/      # JSON/JS files for blog post content (e.g. photography tutorials)
-│   │   └── icon.png
-│   ├── Components/         # Reusable presentation and layout components
-│   │   ├── Layout/         # Structural components (Navbar, Footer, Layout)
-│   │   └── Ui/             # Feature-specific UI components grouped by context:
-│   │       ├── About/      # AboutHeader, AboutTeam, OurValues...
-│   │       ├── Blog/       # BlogArticle, BlogFilter, BlogGrid, BlogHero...
-│   │       └── Home/       # FeaturedArticles, HomeDiscover, HomeHero, Subscribe...
-│   ├── Pages/              # Route-level components mapping directly to URLs
-│   │   ├── Home.jsx        # Landing page with featured and recent posts
-│   │   ├── Blog.jsx        # Main blog listing view
-│   │   ├── BlogDetails.jsx # Detailed view for individual blog posts
-│   │   └── About.jsx, Privacy.jsx, Terms.jsx, Error.jsx, NoPageError.jsx
-│   ├── App.jsx             # Main Router configuration (`createBrowserRouter`)
-│   └── main.jsx            # Application entry point & React DOM rendering
-├── eslint.config.js        # ESLint configuration for code quality
-├── vite.config.js          # Vite bundler configuration
-└── package.json            # Project dependencies and npm scripts
-```
-
-### Routing Strategy
-Routing is handled centrally in `App.jsx` using `createBrowserRouter` from React Router v7. The app utilizes a **nested routing** pattern:
-- A root `Layout` component wraps all child routes, ensuring the Navbar and Footer remain persistent.
-- Page components (like `Home`, `Blog`, `BlogDetails`) are dynamically rendered within the layout based on the URL path.
-- Fallback and Error handling are gracefully managed using custom error elements (`ErrorPage` and `NoPageError`).
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js (v18 or higher recommended)
+- Node.js v18 or higher
 - npm or yarn
 
 ### Installation
 
-1. Navigate to the project directory:
-   ```bash
-   cd 3adasa
-   ```
-2. Install the dependencies:
-   ```bash
-   npm install
-   ```
-
-### Development Server
-
-Start the development server with Hot Module Replacement (HMR):
-
 ```bash
+git clone https://github.com/SaifHarraz/Adasa.git
+cd Adasa
+npm install
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`.
+Then open [http://localhost:5173](http://localhost:5173) in your browser.
 
-### Building for Production
+### Available Scripts
 
-To create a production-ready build:
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server with HMR |
+| `npm run build` | Build for production (output: `dist/`) |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint for code quality checks |
 
-```bash
-npm run build
+## 📂 Project Structure
+
+```
+Adasa/
+├── public/                         # Static assets served directly
+├── package.json
+├── vite.config.js
+└── src/
+    ├── main.jsx                    # App entry point & React DOM rendering
+    ├── App.jsx                     # Router configuration (createBrowserRouter)
+    ├── index.css                   # Global styles
+    ├── assets/
+    │   ├── icon.png                # Brand logo
+    │   └── postsData/
+    │       └── posts.json          # 28 article records (slug, title, content, category, author, tags...)
+    ├── Pages/
+    │   ├── Home.jsx
+    │   ├── Blog.jsx
+    │   ├── BlogDetails.jsx
+    │   ├── About.jsx
+    │   ├── Privacy.jsx
+    │   ├── Terms.jsx
+    │   ├── NoPageError.jsx
+    │   └── Error.jsx
+    └── Components/
+        ├── Layout/
+        │   ├── Layout.jsx          # Navbar + Outlet + Footer persistent wrapper
+        │   ├── Navbar.jsx          # Scroll-aware nav with mobile menu
+        │   └── Footer.jsx
+        └── Ui/
+            ├── Home/
+            │   ├── HomeHero.jsx        # Animated hero with stat cards
+            │   ├── FeaturedArticles.jsx
+            │   ├── HomeDiscover.jsx
+            │   ├── RecentArticles.jsx
+            │   └── Subscribe.jsx       # Newsletter form
+            ├── Blog/
+            │   ├── BlogHero.jsx
+            │   ├── BlogFilterBar.jsx   # Category tabs + live search input
+            │   ├── BlogGrid.jsx        # Filtered article grid
+            │   └── RelatedArticles.jsx
+            └── About/
+                ├── AboutHero.jsx
+                ├── OurValues.jsx
+                ├── AboutTeam.jsx
+                └── AboutHaveQuestions.jsx
 ```
 
-The built assets will be located in the `dist/` directory. You can preview the production build locally using:
+## 🗺️ Routing Strategy
 
-```bash
-npm run preview
-```
+Routing is configured centrally in `App.jsx` using `createBrowserRouter` from React Router v7, following a **nested routing** pattern:
 
-## Linting
+- A root `Layout` component wraps all child routes, keeping the Navbar and Footer persistent across every page
+- Page components (`Home`, `Blog`, `BlogDetails`, etc.) are rendered dynamically inside the layout via `<Outlet />`
+- Error handling is managed gracefully with custom error elements — `ErrorPage` for general errors and `NoPageError` for 404s
 
-To run the linter and check for code quality issues:
+### Pages & Routes
 
-```bash
-npm run lint
-```
+| Route | Page | Description |
+|---|---|---|
+| `/` | Home | Hero, featured articles, discover section, recent posts, newsletter |
+| `/blog` | Blog | Searchable, filterable article grid |
+| `/blog/:slug` | BlogDetails | Full article view with related posts |
+| `/about` | About | Team, values, and contact |
+| `/privacy` | Privacy | Privacy policy |
+| `/terms` | Terms | Terms of service |
+| `*` | 404 | Custom not-found page |
 
-## Tech Stack
+## 🗂️ Content
 
-- **Framework:** [React 19](https://react.dev/)
-- **Bundler:** [Vite](https://vitejs.dev/)
-- **Routing:** [React Router DOM](https://reactrouter.com/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Icons:** [FontAwesome](https://fontawesome.com/)
-- **Linting:** [ESLint](https://eslint.org/)
+The blog ships with **28 articles** across 5 photography categories, each with full metadata:
 
-## License
-
-This project is private and intended for internal use.
+`slug` · `title` · `excerpt` · `content` · `category` · `author` · `image` · `date` · `readTime` · `featured` · `tags`
